@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integritetspolicy — Ember</title>
+<meta name="description" content="Integritetspolicy för Ember, en familjeplanerare med ändpunktskrypterat innehåll.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <div class="mark" aria-hidden="true"></div>
+  <div class="mark-name"><a href="/">Ember</a></div>
+</header>
+
+<h1>Integritetspolicy</h1>
+<p class="meta">Gäller från 27 november 2026. Senast ändrad 27 november 2026.</p>
+<p class="lang"><a href="privacy.html">Read this in English</a></p>
+
+<p class="lede">Ember är en familjeplanerare: delad kalender, uppgifter,
+inköpslistor, recept, måltidsplanering och anteckningar för ett hushåll. Den här
+policyn beskriver vilka uppgifter appen behandlar, varför, och vad du kan göra
+med dem.</p>
+
+<div class="key">
+<p><strong>Det viktigaste först.</strong> Ember innehåller ingen annonsering,
+ingen analysprogramvara och ingen spårning. Dina uppgifter säljs inte och delas
+inte med någon för marknadsföring. Det känsligaste innehållet &mdash;
+kalenderhändelsers titlar och beskrivningar, sparade händelser, anteckningar och
+chattmeddelanden &mdash; är <strong>ändpunktskrypterat</strong> med en nyckel som
+bara finns på hushållets egna enheter. Vi som utvecklar Ember kan inte läsa det,
+och inte heller Google som driver servrarna.</p>
+</div>
+
+<h2>1. Vem som är ansvarig</h2>
+
+<div class="card">
+<p><strong>Ember Dev Labs</strong><br>
+Arvid Johansson<br>
+<span class="meta">[FYLL I: juridiskt namn, organisationsnummer och postadress
+innan sidan publiceras]</span></p>
+<p>E-post: <a href="mailto:privacy@emberdevlabs.com">privacy@emberdevlabs.com</a></p>
+</div>
+
+<p>Vi är personuppgiftsansvariga för behandlingen enligt EU:s allmänna
+dataskyddsförordning (GDPR).</p>
+
+<h2>2. Vilka uppgifter som behandlas</h2>
+
+<h3>Ditt konto</h3>
+<ul>
+  <li><strong>E-postadress.</strong> Används för inloggning och för att återställa
+    lösenord. Loggar du in med Apple får vi den adress Apple lämnar ut &mdash;
+    väljer du att dölja den är det en vidarebefordringsadress hos Apple, inte din
+    egen.</li>
+  <li><strong>Lösenord.</strong> Lagras aldrig hos oss i läsbar form. Hanteras av
+    Firebase Authentication, som bara sparar ett kryptografiskt hashvärde.</li>
+  <li><strong>Visningsnamn och vald färg</strong> &mdash; så att övriga i hushållet
+    ser vem som är vem.</li>
+</ul>
+
+<h3>Hushållets innehåll</h3>
+<p>Det du och övriga i hushållet lägger in: kalenderhändelser, uppgifter,
+inköpslistor, recept, måltidsplanering och anteckningar. Innehållet lagras så att
+alla i hushållet kan se det &mdash; det är hela poängen med appen.</p>
+
+<h3>Barnprofiler</h3>
+<p>En vuxen kan lägga till en barnprofil för att kunna tilldela barnet händelser
+och uppgifter. En barnprofil består av <strong>ett namn och en färg</strong>. Den
+har ingen egen inloggning, ingen e-postadress, ingen enhet och inga egna
+uppgifter utöver det. Den som lägger till profilen ansvarar för att få göra det.</p>
+
+<h3>Notiser</h3>
+<p>Slår du på notiser skapar Apple en enhetsidentifierare (en pushtoken) som
+lagras tillsammans med ditt konto. Den används bara för att kunna skicka notiser
+till dina egna enheter och går inte att använda för att identifiera dig någon
+annanstans.</p>
+
+<h3>Vad vi <em>inte</em> samlar in</h3>
+<ul>
+  <li>Ingen reklamidentifierare (IDFA) och ingen annonsering.</li>
+  <li>Ingen analysprogramvara, ingen beteendemätning, inga tredjepartsskript för
+    spårning.</li>
+  <li>Ingen platsinformation, ingen kontaktlista, inga foton, ingen
+    hälsodata.</li>
+  <li>Inget krav på telefonnummer.</li>
+</ul>
+
+<h2>3. Vad krypteringen skyddar &mdash; och vad den inte skyddar</h2>
+
+<p>Ember krypterar innehåll på enheten innan det skickas, med en nyckel som
+delas mellan hushållets medlemmar och aldrig lämnar deras enheter i läsbar form.
+Det betyder att varken vi eller Google kan läsa det krypterade innehållet.</p>
+
+<table>
+  <tr>
+    <th>Krypterat</th>
+    <th>I klartext på servern</th>
+  </tr>
+  <tr>
+    <td>
+      Kalenderhändelsers titel och beskrivning<br>
+      Sparade händelsers titel och beskrivning<br>
+      Anteckningars rubrik och innehåll<br>
+      Chattmeddelanden
+    </td>
+    <td>
+      Datum, klockslag och om något är heldag<br>
+      Färg, tilldelning, påminnelse, upprepning<br>
+      Uppgifter, inköpslistor, recept och måltider<br>
+      Vem som skapade eller ändrade något, och när
+    </td>
+  </tr>
+</table>
+
+<p>Att en händelse <em>finns</em>, och <em>när</em> den är, går alltså inte att
+dölja för servern &mdash; databasen måste kunna sortera och söka på datum. Bara
+<em>vad</em> händelsen är skyddas. Uppgifter, inköpslistor, recept och måltider
+ligger i klartext eftersom innehållet ("mjölk", "tacos") inte bedöms som
+känsligt.</p>
+
+<p>Markeringen <strong>&bdquo;privat&rdquo;</strong> på en kalenderhändelse döljer
+den för övriga i appens gränssnitt. Den är <strong>inte</strong> en hemlighet:
+händelsen ligger i hushållets gemensamma data och är krypterad med samma nyckel
+som alla i hushållet har.</p>
+
+<p>Krypteringen skyddar inte mot någon som har din upplåsta telefon, och inte mot
+att en annan medlem i hushållet visar innehållet vidare.</p>
+
+<h2>4. Varför vi får behandla uppgifterna</h2>
+
+<ul>
+  <li><strong>För att kunna leverera appen</strong> &mdash; konto, hushåll och
+    innehåll. Rättslig grund: avtal (GDPR art. 6.1 b).</li>
+  <li><strong>Notiser</strong> &mdash; på din egen begäran, och de kan stängas av
+    när som helst i iOS-inställningarna.</li>
+  <li><strong>Köp av Ember Premium</strong>, om du gör ett. Köpet hanteras i sin
+    helhet av Apple; vi får aldrig se ditt kortnummer eller dina
+    betalningsuppgifter.</li>
+</ul>
+
+<h2>5. Var uppgifterna lagras, och vem som behandlar dem för oss</h2>
+
+<p>Appens data ligger hos <strong>Google Cloud / Firebase</strong>, i
+databasregionen <strong>eur3</strong> (Belgien och Nederländerna). Serverkoden
+körs i <strong>europe-west1</strong> (Belgien). Lagringen sker alltså inom EU.</p>
+
+<table>
+  <tr><th>Tjänst</th><th>Vad den gör</th></tr>
+  <tr><td>Firebase Authentication (Google)</td><td>Konto och inloggning</td></tr>
+  <tr><td>Cloud Firestore (Google)</td><td>Lagring av hushållets data</td></tr>
+  <tr><td>Cloud Functions (Google)</td><td>Serverlogik, t.ex. att utlösa notiser</td></tr>
+  <tr><td>Firebase Cloud Messaging (Google)</td><td>Levererar notiser</td></tr>
+  <tr><td>Apple Push Notification service</td><td>Levererar notiser till iOS</td></tr>
+  <tr><td>App Store (Apple)</td><td>Distribution och eventuella köp</td></tr>
+</table>
+
+<p>Google och Apple är personuppgiftsbiträden och behandlar uppgifterna enligt
+biträdesavtal. Båda är amerikanska bolag, och i den mån uppgifter behandlas
+utanför EU/EES sker det med stöd av EU-kommissionens beslut om adekvat
+skyddsnivå för USA (Data Privacy Framework) eller EU:s standardavtalsklausuler.</p>
+
+<h2>6. Hur länge uppgifterna sparas</h2>
+
+<ul>
+  <li><strong>Kontot</strong> sparas så länge du har det.</li>
+  <li><strong>Avklarade uppgifter</strong> raderas automatiskt en timme efter att
+    de bockats av. Återkommande uppgifter raderas inte &mdash; de flyttas fram till
+    nästa gång.</li>
+  <li><strong>Övrigt innehåll</strong> ligger kvar tills någon i hushållet raderar
+    det.</li>
+</ul>
+
+<h2>7. Radera kontot</h2>
+
+<p>Du raderar kontot själv i appen: <strong>Profil &rarr; Radera konto</strong>.
+Då tas du ur hushållet och din profil och ditt inloggningskonto raderas
+omedelbart.</p>
+
+<p><strong>Det du lagt in i hushållet ligger kvar</strong> &mdash; händelser,
+uppgifter och listor tillhör hushållet och övriga medlemmar använder dem vidare.
+Vill du få bort sådant innehåll tar du bort det i appen innan du raderar kontot,
+eller ber en kvarvarande medlem göra det. Är du den sista medlemmen och vill att
+hela hushållets data tas bort, mejla oss på
+<a href="mailto:privacy@emberdevlabs.com">privacy@emberdevlabs.com</a>.</p>
+
+<p class="meta">Observera att vi inte kan återskapa krypterat innehåll &mdash; och
+inte heller läsa det. Tappar hela hushållet sina nycklar är innehållet förlorat
+även för oss.</p>
+
+<h2>8. Dina rättigheter</h2>
+
+<p>Du har rätt att begära tillgång till dina uppgifter, rättelse, radering och
+begränsning av behandlingen, att invända mot behandlingen och att få ut
+uppgifterna i ett maskinläsbart format. Kontakta
+<a href="mailto:privacy@emberdevlabs.com">privacy@emberdevlabs.com</a> &mdash; vi
+svarar inom en månad.</p>
+
+<p>Är du inte nöjd med hur vi behandlar dina uppgifter kan du klaga hos
+<a href="https://www.imy.se">Integritetsskyddsmyndigheten (IMY)</a>, eller hos
+dataskyddsmyndigheten i det EU-land där du bor.</p>
+
+<h2>9. Barn</h2>
+
+<p>Ember kräver ett eget konto, och ett konto skapas av en vuxen. En barnprofil
+är ett namn som en vuxen i hushållet lägger till och ansvarar för. Vi samlar
+medvetet inte in uppgifter direkt från barn.</p>
+
+<h2>10. Ändringar</h2>
+
+<p>Ändras den här policyn uppdaterar vi datumet överst. Vid väsentliga ändringar
+informerar vi i appen innan de börjar gälla.</p>
+
+<h2>11. Kontakt</h2>
+
+<p>Frågor om integritet: <a href="mailto:privacy@emberdevlabs.com">privacy@emberdevlabs.com</a><br>
+Övrig support: <a href="support.html">emberdevlabs.com/support</a></p>
+
+<footer class="site">
+  <div class="nav">
+    <a href="/">Ember</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy policy (English)</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
