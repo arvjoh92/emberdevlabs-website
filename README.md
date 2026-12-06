@@ -1,15 +1,27 @@
 # emberdevlabs.com
 
-Statisk sajt. Fyra sidor, ett stilmall, inget bygge och inga beroenden —
-ladda upp filerna som de är.
+Statisk sajt. Sex sidor på två språk, en stilmall, inget bygge och inga
+beroenden — ladda upp filerna som de är.
 
 | Fil | URL | Används till |
 |---|---|---|
 | `index.html` | `/` | Startsida |
 | `integritetspolicy.html` | `/integritetspolicy.html` | **App Store: Privacy Policy URL** (svenska) |
 | `privacy.html` | `/privacy.html` | Samma på engelska — den granskaren läser |
-| `support.html` | `/support.html` | **App Store: Support URL** |
+| `support.html` | `/support.html` | **App Store: Support URL (sv)** |
+| `en/index.html` | `/en/` | Startsida på engelska |
+| `en/support.html` | `/en/support.html` | **App Store: Support URL (en)** |
 | `style.css` | — | Delad stilmall, Embers egna färger |
+| `bilder/` | — | Nedskalade skärmbilder (ännu oanvända, se nedan) |
+
+Språkväxlaren ligger i topplisten och i sidfoten. Policysidorna ligger kvar på
+ROTEN, inte under `/en/`, eftersom `AppConfig.privacyPolicyURL` och App Store
+Connect pekar på de adresserna — flytta dem inte.
+
+Startsidans telefon är en ILLUSTRATION ritad i HTML, inte en skärmbild. Den är
+märkt med en kommentar i både HTML och CSS, och hela `.phone`-blocket ska bytas
+mot en `<img>` när riktiga bilder finns. `bilder/` innehåller två nedskalade
+råbilder som INTE går att använda än: testhushållet var tomt när de togs.
 
 ## Innan sidan publiceras
 
@@ -23,19 +35,34 @@ ladda upp filerna som de är.
 ## Så här ligger domänen idag
 
 Domänen är registrerad via **Loopia** (`ns1/ns2.loopia.se`), apex och `www`
-pekar på Loopias servrar, och Let's Encrypt-certifikatet för
-`emberdevlabs.com` är redan utfärdat. E-posten går till Google Workspace
-(`MX → smtp.google.com`) — den ska stå orörd.
+pekar på Loopias servrar (`194.9.94.85/86`), och e-posten går till Google
+Workspace (`MX → smtp.google.com`) — den ska stå orörd.
 
-**Alternativ A — Loopia webbhotell (rekommenderas).** Ladda upp filerna till
-`/public_html/` via Loopias filhanterare eller FTP. Då fungerar
-`https://emberdevlabs.com/integritetspolicy.html` direkt, apex och allt, med
-certifikatet som redan finns.
+**Det finns inget webbhotell.** `https://emberdevlabs.com/` svarar 200, men med
+Loopias PARKERINGSSIDA (nginx, PHP, Google Tag Manager) — det är vad en domän
+utan webbhotell visar. Certifikatet som finns är Loopias eget och följer inte
+med någon annanstans. En tidigare version av den här filen rekommenderade att
+ladda upp till `/public_html/`; den mappen finns inte.
 
-**Alternativ B — Google Sites** (ingår i Workspace). Fungerar, men bara på en
-**underdomän**: `www.emberdevlabs.com` med `CNAME → ghs.googlehosted.com`.
-Apex-domänen går inte att mappa, eftersom en CNAME inte får ligga på roten.
-Google utfärdar certifikatet automatiskt. Sidorna här går inte att ladda upp
-som de är — innehållet får i så fall klistras in i Sites redigerare.
+## Hosting: GitHub Pages (beslutat 2026-12-06)
 
-Rör inte MX-posterna i något av fallen.
+Valt för att det är det enda alternativet där **apex-domänen fungerar** och
+**MX-posterna aldrig behöver röras**:
+
+- DNS stannar hos Loopia. Bara A-posterna på roten byts, plus en CNAME på `www`.
+- Gratis, HTTPS utfärdas automatiskt.
+- Sajten blir ett eget PUBLIKT repo — bara den här mappen, inget av appens kod.
+  (GitHub Pages på ett privat repo kräver betalplan.)
+
+Bortvalda, med skäl:
+
+- **Loopia webbhotell** — noll DNS-ändringar och certifikatet finns, men kostar
+  pengar och filerna måste laddas upp för hand via deras filhanterare.
+- **Cloudflare Pages** — gratis och snabbast, men apex kräver att
+  namnservrarna flyttas, och då måste MX återskapas för hand. Risk mot
+  e-posten för liten vinst.
+- **Google Sites** — ingår i Workspace, men fungerar BARA på `www`: en CNAME
+  får inte ligga på domänens rot. Sidorna här går inte att ladda upp heller,
+  innehållet måste klistras in i deras redigerare.
+
+**Rör inte MX-posterna.**

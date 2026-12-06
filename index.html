@@ -4,57 +4,179 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ember — familjeplaneraren för hela hushållet</title>
-<meta name="description" content="Ember är en familjeplanerare för iOS: delad kalender, uppgifter, inköpslistor, recept och anteckningar. Innehållet är ändpunktskrypterat.">
+<meta name="description" content="Ember är en familjeplanerare för iPhone och Apple Watch: delad kalender, uppgifter, inköpslistor, recept och anteckningar. Innehållet är ändpunktskrypterat.">
+<meta name="theme-color" content="#C05A00">
+<link rel="alternate" hreflang="sv" href="index.html">
+<link rel="alternate" hreflang="en" href="en/index.html">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
 
-<header class="site">
-  <div class="mark" aria-hidden="true"></div>
-  <div class="mark-name">Ember</div>
-</header>
+<div class="wrap-wide">
 
-<h1>Hela hushållet på samma sida</h1>
-
-<p class="lede">Ember är en familjeplanerare för iPhone och Apple&nbsp;Watch:
-delad kalender, uppgifter, inköpslistor, recept, måltidsplanering och
-anteckningar. Allt på ett ställe, för alla i hushållet.</p>
-
-<div class="key">
-<p><strong>Ändpunktskrypterat.</strong> Kalenderns titlar, anteckningarna och
-meddelandena krypteras på enheten med en nyckel som bara finns hos er. Varken vi
-eller molnleverantören kan läsa innehållet.</p>
-</div>
-
-<h2>Vad som finns i appen</h2>
-<ul>
-  <li><strong>Kalender</strong> &mdash; månadsvy och veckoagenda, färg per person,
-    röda dagar för fjorton länder</li>
-  <li><strong>Att göra</strong> &mdash; återkommande sysslor, prioritet, påminnelser</li>
-  <li><strong>Inköpslistor</strong> &mdash; flera listor, snabb inmatning, enheter
-    och antal</li>
-  <li><strong>Recept och måltidsplanering</strong> &mdash; veckans middagar, med
-    ingredienserna rakt in i inköpslistan</li>
-  <li><strong>Anteckningar</strong> &mdash; portkoder, wifi-lösenord, packlistor</li>
-  <li><strong>Widgetar och Apple&nbsp;Watch</strong> &mdash; dagen och uppgifterna
-    på hemskärmen och på handleden</li>
-</ul>
-
-<p class="meta">Elva språk: svenska, engelska, tyska, franska, spanska,
-italienska, nederländska, danska, norska, finska och isländska.</p>
-
-<h2>Status</h2>
-<p>Ember ligger i sluten beta via TestFlight. En Android-version byggs
-parallellt.</p>
-
-<footer class="site">
-  <div class="nav">
-    <a href="support.html">Support</a>
-    <a href="integritetspolicy.html">Integritetspolicy</a>
-    <a href="privacy.html">Privacy policy</a>
+<nav class="topbar">
+  <div style="display:flex;align-items:center;gap:.7rem">
+    <div class="mark" aria-hidden="true"></div>
+    <div class="mark-name">Ember</div>
   </div>
-  <p style="margin-top:1rem">&copy; 2026 Ember Dev Labs</p>
+  <div class="links">
+    <a href="#funktioner">Funktioner</a>
+    <a href="#integritet">Integritet</a>
+    <a href="support.html">Support</a>
+    <a href="en/index.html" hreflang="en">English</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <span class="badge">Sluten beta via TestFlight</span>
+    <h1>Hela hushållet på samma sida</h1>
+    <p class="lede">Delad kalender, uppgifter, inköpslistor, recept och
+    anteckningar &mdash; för alla som bor tillsammans. Det ni skriver är
+    krypterat på era egna enheter.</p>
+    <div class="cta">
+      <a class="btn" href="support.html">Kontakta oss</a>
+      <a class="btn ghost" href="#integritet">Så fungerar krypteringen</a>
+    </div>
+  </div>
+
+  <!-- Illustration av hemskärmen, ritad i HTML. Inte en skärmbild. -->
+  <div class="visual">
+    <div class="phone" role="img" aria-label="Illustration av Embers hemskärm med dagens händelser, uppgifter och inköpslistor.">
+      <div class="greet">God morgon</div>
+      <div class="sub">Torsdag 4 december</div>
+      <div class="hexrow">
+        <div class="hex"><b>3</b><span>idag</span></div>
+        <div class="hex"><b>5</b><span>att göra</span></div>
+        <div class="hex"><b>2</b><span>listor</span></div>
+      </div>
+      <div class="label">Idag</div>
+      <div class="row"><i class="bar"></i>Simskola<small>17:00</small></div>
+      <div class="row"><i class="bar"></i>Föräldramöte<small>18:30</small></div>
+      <div class="label">Att göra</div>
+      <div class="row">Vattna blommorna<small>Idag</small></div>
+      <div class="row">Boka däckskifte<small>Fre</small></div>
+      <div class="label">Middag</div>
+      <div class="row">Fisksoppa<small>Ikväll</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="funktioner">
+  <h2>Allt hushållet behöver hålla reda på</h2>
+  <p class="lede">En app i stället för fem, och samma bild för alla som bor
+  i hemmet.</p>
+
+  <div class="grid">
+    <div class="tile">
+      <div class="ico" aria-hidden="true"></div>
+      <h3>Kalender</h3>
+      <p>Månadsvy och veckoagenda, egen färg per person och röda dagar för
+      fjorton länder. Händelser ni lägger in ofta sparas som mallar.</p>
+    </div>
+    <div class="tile">
+      <div class="ico" aria-hidden="true"></div>
+      <h3>Att göra</h3>
+      <p>Återkommande sysslor som kommer tillbaka av sig själva, prioritet och
+      påminnelser. En avbockad veckosyssla vilar tills den blir aktuell igen.</p>
+    </div>
+    <div class="tile">
+      <div class="ico" aria-hidden="true"></div>
+      <h3>Inköpslistor</h3>
+      <p>Flera listor samtidigt, snabb inmatning med antal och enhet. Skriv en
+      vara, tryck retur, skriv nästa.</p>
+    </div>
+    <div class="tile">
+      <div class="ico" aria-hidden="true"></div>
+      <h3>Recept och måltider</h3>
+      <p>Planera veckans middagar och skicka ingredienserna rakt in i
+      inköpslistan.</p>
+    </div>
+    <div class="tile">
+      <div class="ico" aria-hidden="true"></div>
+      <h3>Anteckningar</h3>
+      <p>Portkoder, wifi-lösenord och packlistor &mdash; på ett ställe i stället
+      för i någons huvud.</p>
+    </div>
+    <div class="tile">
+      <div class="ico" aria-hidden="true"></div>
+      <h3>Widgetar och Apple&nbsp;Watch</h3>
+      <p>Dagen och uppgifterna på hemskärmen och på handleden. Bocka av en
+      syssla från klockan.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="integritet">
+  <div class="panel split">
+    <div>
+      <h2 style="margin-top:0">Ingen annan kan läsa det ni skriver</h2>
+      <p class="lede" style="margin-bottom:0">En familjekalender innehåller var
+      barnen är och när ingen är hemma. Därför är det inte vi som avgör vem som
+      får läsa den &mdash; det kan vi inte.</p>
+    </div>
+    <div>
+      <p><strong>Krypterat på enheten.</strong> Kalenderns titlar,
+      anteckningarna och meddelandena krypteras innan de lämnar telefonen, med
+      en nyckel som bara finns hos er.</p>
+      <p><strong>Nyckeln stannar i hushållet.</strong> Den delas mellan era
+      enheter när någon går med i hushållet. Varken vi eller molnleverantören
+      har en kopia.</p>
+      <p style="margin-bottom:0"><strong>Vi kan inte återställa den åt er.</strong>
+      Det är priset, och det är också hela poängen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="split">
+    <div>
+      <h2 style="margin-top:0">Elva språk</h2>
+      <p class="lede">Appen talar språket din telefon är inställd på, med röda
+      dagar efter landet du bor i &mdash; inte efter var appen är byggd.</p>
+      <div class="pills">
+        <span>Svenska</span><span>English</span><span>Deutsch</span>
+        <span>Français</span><span>Español</span><span>Italiano</span>
+        <span>Nederlands</span><span>Dansk</span><span>Norsk</span>
+        <span>Suomi</span><span>Íslenska</span>
+      </div>
+    </div>
+    <div>
+      <h2 style="margin-top:0">Var vi är nu</h2>
+      <p class="lede">Ember ligger i sluten beta via TestFlight för iPhone och
+      Apple&nbsp;Watch. En Android-version byggs parallellt mot samma hushåll,
+      så en familj kan ha båda sorternas telefoner.</p>
+      <p class="meta">Vill du vara med och testa, eller undrar du något?
+      Hör av dig på <a href="mailto:support@emberdevlabs.com">support@emberdevlabs.com</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="big">
+  <div class="cols">
+    <div>
+      <h4>Produkt</h4>
+      <a href="#funktioner">Funktioner</a>
+      <a href="#integritet">Integritet</a>
+      <a href="support.html">Support</a>
+    </div>
+    <div>
+      <h4>Juridik</h4>
+      <a href="integritetspolicy.html">Integritetspolicy</a>
+      <a href="privacy.html">Privacy policy (English)</a>
+    </div>
+    <div>
+      <h4>Språk</h4>
+      <a href="index.html" hreflang="sv">Svenska</a>
+      <a href="en/index.html" hreflang="en">English</a>
+    </div>
+    <div>
+      <h4>Kontakt</h4>
+      <a href="mailto:support@emberdevlabs.com">support@emberdevlabs.com</a>
+      <a href="mailto:privacy@emberdevlabs.com">privacy@emberdevlabs.com</a>
+    </div>
+  </div>
+  <p>&copy; 2026 Ember Dev Labs</p>
 </footer>
 
 </div>
