@@ -20,8 +20,10 @@ Connect pekar på de adresserna — flytta dem inte.
 
 Startsidans telefon är en ILLUSTRATION ritad i HTML, inte en skärmbild. Den är
 märkt med en kommentar i både HTML och CSS, och hela `.phone`-blocket ska bytas
-mot en `<img>` när riktiga bilder finns. `bilder/` innehåller två nedskalade
-råbilder som INTE går att använda än: testhushållet var tomt när de togs.
+mot en `<img>` när riktiga bilder finns. Bilderna FINNS nu: `bilder/` innehåller
+fem rena telefonbilder, 900 px breda, nedskalade ur `appstore/skarmbilder/ra/`
+och tagna 2026-12-07 med ett bebott testhushåll. Samma råbilder bär App
+Store-bilderna, så byter man ut den ena uppsättningen ska den andra byggas om.
 
 ## Innan sidan publiceras
 
