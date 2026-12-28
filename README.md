@@ -15,6 +15,7 @@ beroenden — ladda upp filerna som de är.
 | `bilder/` | — | Nedskalade skärmbilder; `1-hem.png` sitter i hjältebilden |
 | `CNAME` | — | GitHub Pages läser domänen härifrån — **ta inte bort** |
 | `.nojekyll` | — | Stänger av Jekyll; sajten är ren HTML och ska inte byggas |
+| `DNS.md` | — | Zonen post för post, och fällorna hos Loopia |
 
 Språkväxlaren ligger i topplisten och i sidfoten. Policysidorna ligger kvar på
 ROTEN, inte under `/en/`, eftersom `AppConfig.privacyPolicyURL` och App Store
@@ -51,15 +52,19 @@ språkbyte i simulatorn. Vill man ha det är det den vägen som gäller.
 
 ## Så här ligger domänen idag
 
-Domänen är registrerad via **Loopia** (`ns1/ns2.loopia.se`), apex och `www`
-pekar på Loopias servrar (`194.9.94.85/86`), och e-posten går till Google
-Workspace (`MX → smtp.google.com`) — den ska stå orörd.
+**Sajten är live sedan 2026-12-28.** Domänen är registrerad via **Loopia**
+(`ns1/ns2.loopia.se`), apex pekar på GitHub Pages fyra adresser, `www` är en
+CNAME till `arvjoh92.github.io.`, och e-posten går till Google Workspace
+(`MX → smtp.google.com`) — den ska stå orörd.
 
-**Det finns inget webbhotell.** `https://emberdevlabs.com/` svarar 200, men med
-Loopias PARKERINGSSIDA (nginx, PHP, Google Tag Manager) — det är vad en domän
-utan webbhotell visar. Certifikatet som finns är Loopias eget och följer inte
-med någon annanstans. En tidigare version av den här filen rekommenderade att
-ladda upp till `/public_html/`; den mappen finns inte.
+Hela zonen, post för post och med skälen till att de finns, står i
+[`DNS.md`](DNS.md). **Läs den innan något i DNS ändras** — särskilt avsnittet
+om Loopias "Konfigurering", som ligger utanför DNS-editorn och går före den.
+
+Loopias egen parkeringssida (nginx, PHP, Google Tag Manager) är borta med
+A-posterna. Något webbhotell har aldrig funnits; en tidigare version av den här
+filen rekommenderade att ladda upp till `/public_html/`, och den mappen finns
+inte.
 
 ## Hosting: GitHub Pages (beslutat 2026-12-06)
 
@@ -91,10 +96,17 @@ till ett eget PUBLIKT repo — Pages på ett privat repo kräver betalplan. En
 andra kopia att hålla i synk vore ett glapp som växer, så ingen sådan finns:
 `git subtree push` skickar mappen som den är.
 
+Fjärrnamnet `webb` är redan upplagt. En ny uppladdning är därför en rad:
+
 ```
-git remote add webb https://github.com/<användarnamn>/emberdevlabs-website.git
 git subtree push --prefix=website webb main
 ```
+
+Behöver det sättas upp på nytt — `git remote add webb
+https://github.com/arvjoh92/emberdevlabs-website.git`, och
+`gh auth setup-git` först, annars frågar pushen efter användarnamn och lösenord
+och avbryter. Skriv ut användarnamnet; en platshållare inom `<…>` läses av
+zsh som en omdirigering och ger `no such file or directory`.
 
 `CNAME` och `.nojekyll` ligger i mappen just för att de ska följa med pushen.
 Ligger de bara i GitHubs inställningar försvinner domänen nästa gång något
@@ -104,12 +116,12 @@ skriver över grenen.
 DNS:en ändras — det är GitHubs egen rekommendation, och deras sida visar då de
 poster du ska föra in hos Loopia.
 
-Apex (`@`) ska peka på GitHubs fyra adresser i stället för Loopias
-`194.9.94.85/86`, och `www` blir en CNAME till `<användarnamn>.github.io.`
-GitHub skapar omdirigeringen mellan apex och `www` själv. TXT-posterna (SPF,
-Firebase, Google) och MX står orörda.
+DNS lades om 2026-12-28 och står beskrivet i [`DNS.md`](DNS.md). Kort: apex
+bär GitHubs fyra adresser, `www` är en CNAME till `arvjoh92.github.io.`,
+GitHub skapar omdirigeringen mellan dem själv, och MX och TXT-posterna är
+orörda.
 
-GitHub avråder uttryckligen från **wildcard-poster**, och domänen har en `*`
-som pekar på Loopia. Den krockar inte med apex eller `www`, men den låter vem
-som helst peka en subdomän mot sin egen Pages-sajt. Värd att ta bort när inget
-använder den.
+GitHub avråder uttryckligen från **wildcard-poster**, och domänen har kvar en
+`*` som pekar på Loopia. Den krockar inte med apex eller `www`, men den låter
+vem som helst peka en subdomän mot sin egen Pages-sajt. Värd att ta bort när
+inget använder den.
