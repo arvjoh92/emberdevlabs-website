@@ -15,7 +15,6 @@ beroenden — ladda upp filerna som de är.
 | `bilder/` | — | Nedskalade skärmbilder; `1-hem.png` sitter i hjältebilden |
 | `CNAME` | — | GitHub Pages läser domänen härifrån — **ta inte bort** |
 | `.nojekyll` | — | Stänger av Jekyll; sajten är ren HTML och ska inte byggas |
-| `DNS.md` | — | Zonen post för post, och fällorna hos Loopia |
 
 Språkväxlaren ligger i topplisten och i sidfoten. Policysidorna ligger kvar på
 ROTEN, inte under `/en/`, eftersom `AppConfig.privacyPolicyURL` och App Store
@@ -58,7 +57,7 @@ CNAME till `arvjoh92.github.io.`, och e-posten går till Google Workspace
 (`MX → smtp.google.com`) — den ska stå orörd.
 
 Hela zonen, post för post och med skälen till att de finns, står i
-[`DNS.md`](DNS.md). **Läs den innan något i DNS ändras** — särskilt avsnittet
+[`DNS.md`](../DNS.md). **Läs den innan något i DNS ändras** — särskilt avsnittet
 om Loopias "Konfigurering", som ligger utanför DNS-editorn och går före den.
 
 Loopias egen parkeringssida (nginx, PHP, Google Tag Manager) är borta med
@@ -116,7 +115,7 @@ skriver över grenen.
 DNS:en ändras — det är GitHubs egen rekommendation, och deras sida visar då de
 poster du ska föra in hos Loopia.
 
-DNS lades om 2026-12-28 och står beskrivet i [`DNS.md`](DNS.md). Kort: apex
+DNS lades om 2026-12-28 och står beskrivet i [`DNS.md`](../DNS.md). Kort: apex
 bär GitHubs fyra adresser, `www` är en CNAME till `arvjoh92.github.io.`,
 GitHub skapar omdirigeringen mellan dem själv, och MX och TXT-posterna är
 orörda.
