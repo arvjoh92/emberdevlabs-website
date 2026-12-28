@@ -1,6 +1,6 @@
 # emberdevlabs.com
 
-Statisk sajt. Sex sidor på två språk, en stilmall, inget bygge och inga
+Statisk sajt. Åtta sidor på två språk, en stilmall, inget bygge och inga
 beroenden — ladda upp filerna som de är.
 
 | Fil | URL | Används till |
@@ -8,6 +8,8 @@ beroenden — ladda upp filerna som de är.
 | `index.html` | `/` | Startsida |
 | `integritetspolicy.html` | `/integritetspolicy.html` | **App Store: Privacy Policy URL** (svenska) |
 | `privacy.html` | `/privacy.html` | Samma på engelska — den granskaren läser |
+| `villkor.html` | `/villkor.html` | **App Store: EULA / villkorslänk** (svenska) |
+| `terms.html` | `/terms.html` | Samma på engelska — den granskaren läser |
 | `support.html` | `/support.html` | **App Store: Support URL (sv)** |
 | `en/index.html` | `/en/` | Startsida på engelska |
 | `en/support.html` | `/en/support.html` | **App Store: Support URL (en)** |
@@ -42,12 +44,20 @@ språkbyte i simulatorn. Vill man ha det är det den vägen som gäller.
 
 ## Innan sidan publiceras
 
-1. **Juridiskt namn, organisationsnummer och postadress** i avsnitt 1 på BÅDA
-   policysidorna. GDPR kräver att den personuppgiftsansvarige går att
-   identifiera; platshållaren är markerad i texten.
-2. **Skapa e-postadresserna** `privacy@emberdevlabs.com` och
+1. **Skapa e-postadresserna** `privacy@emberdevlabs.com` och
    `support@emberdevlabs.com` i Google Workspace (alias på det befintliga kontot
-   räcker). Båda står i texten och i App Store-posten.
+   räcker). Båda står i texten och i App Store-posten, och `support@` är redan
+   satt som Reply-to i Firebase — svar på lösenordsmailen studsar tills adressen
+   finns.
+
+**Den ansvarige är ifylld sedan 2026-12-28** på alla fyra juridiska sidorna.
+Appen publiceras av en PRIVATPERSON, inte av ett bolag, så det finns inget
+organisationsnummer att skriva: namn och adress räcker för GDPR:s krav på att
+den personuppgiftsansvarige går att identifiera.
+
+Adressen är publik både här och på App Store, genom DSA:s krav på
+näringsidkare. **Byts den kräver Apple en ny verifiering**, så den ändras inte
+på en av sidorna ensam — alla fyra, och App Store Connect, hör ihop.
 
 ## Så här ligger domänen idag
 
