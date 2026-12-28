@@ -160,39 +160,26 @@ footer.site a { color: var(--muted); }
   color: var(--accent); margin-bottom: 1rem;
 }
 
-/* Telefonen i hjältebilden är en ILLUSTRATION av appens hemskärm, ritad i
-   HTML. Den är inte en skärmbild och ska inte utge sig för att vara det —
-   byt ut hela .phone mot en <img> när riktiga bilder finns. */
+/* Telefonen i hjältebilden är en RIKTIG skärmbild (bilder/1-hem.png), inte
+   längre en HTML-illustration. Ramen runt är CSS och inte en del av bilden:
+   skärmbilden har RAKA hörn, så radien måste sitta på BÅDE ramen och bilden —
+   annars sticker bildens hörn ut genom den rundade ramen.
+   Ingen aspect-ratio här: bilden bestämmer höjden själv, och ett påtvingat
+   förhållande hade beskurit eller sträckt den dagen en ny telefon ger ett
+   annat mått. */
 .visual { display: flex; justify-content: center; }
 .phone {
-  width: 16rem; max-width: 100%; aspect-ratio: 9 / 17;
-  background: #141312; border-radius: 2.6rem;
+  width: 16rem; max-width: 100%;
+  background: #141312; border-radius: 2.35rem;
   border: 1px solid rgba(255,255,255,.10);
   box-shadow: var(--shadow);
-  padding: 1.5rem 1rem 1rem; color: #F2EFEB;
-  font-size: .72rem; line-height: 1.4; overflow: hidden;
+  padding: .45rem;
+  line-height: 0; /* annars lägger radens baslinje en mörk remsa under bilden */
 }
-.phone .greet { font-size: 1.35rem; font-weight: 700; margin: .4rem 0 .1rem; }
-.phone .sub { color: #A8A29A; font-size: .68rem; margin-bottom: 1rem; }
-.phone .hexrow { display: flex; gap: .45rem; margin-bottom: 1rem; }
-.phone .hex {
-  flex: 1; aspect-ratio: 1 / 1.1; background: #242220;
-  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
+.phone img {
+  display: block; width: 100%; height: auto;
+  border-radius: 1.95rem; /* ramens radie minus vadderingen */
 }
-.phone .hex b { font-size: 1.05rem; font-weight: 700; }
-.phone .hex span { color: #A8A29A; font-size: .6rem; }
-.phone .label {
-  color: var(--glow); font-size: .58rem; font-weight: 700;
-  letter-spacing: .08em; text-transform: uppercase; margin: .9rem 0 .35rem;
-}
-.phone .row {
-  background: #242220; border-radius: .6rem;
-  padding: .5rem .6rem; margin-bottom: .35rem;
-  display: flex; align-items: center; gap: .5rem;
-}
-.phone .bar { width: 3px; align-self: stretch; border-radius: 2px; background: var(--glow); }
-.phone .row small { color: #A8A29A; margin-left: auto; }
 
 .grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));

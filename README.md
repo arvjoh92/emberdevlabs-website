@@ -18,12 +18,25 @@ Språkväxlaren ligger i topplisten och i sidfoten. Policysidorna ligger kvar p�
 ROTEN, inte under `/en/`, eftersom `AppConfig.privacyPolicyURL` och App Store
 Connect pekar på de adresserna — flytta dem inte.
 
-Startsidans telefon är en ILLUSTRATION ritad i HTML, inte en skärmbild. Den är
-märkt med en kommentar i både HTML och CSS, och hela `.phone`-blocket ska bytas
-mot en `<img>` när riktiga bilder finns. Bilderna FINNS nu: `bilder/` innehåller
-fem rena telefonbilder, 900 px breda, nedskalade ur `appstore/skarmbilder/ra/`
-och tagna 2026-12-07 med ett bebott testhushåll. Samma råbilder bär App
-Store-bilderna, så byter man ut den ena uppsättningen ska den andra byggas om.
+Startsidans telefon är en RIKTIG skärmbild sedan 2026-12-28 — `bilder/1-hem.png`
+i en CSS-ram. HTML-illustrationen som satt där tidigare är borta, och med den
+`.phone`-reglerna för hexagoner, rader och etiketter.
+
+`bilder/` innehåller fem rena telefonbilder, 900 px breda, nedskalade ur
+`appstore/skarmbilder/ra/` och tagna 2026-12-07 med ett bebott testhushåll.
+Samma råbilder bär App Store-bilderna, så byter man ut den ena uppsättningen
+ska den andra byggas om.
+
+Två saker att veta om ramen: skärmbilderna har RAKA hörn, så rundningen sitter
+på både ramen och bilden — annars sticker bildens hörn ut genom ramen. Och
+`.phone` har ingen `aspect-ratio`; bilden bestämmer höjden själv, så en ny
+telefonmodell med annat mått varken beskärs eller sträcks.
+
+**Den ENGELSKA sidan visar appen på SVENSKA.** Det är medvetet och inte
+förbisett: skärmbilderna är tagna i ett svenskt testhushåll, och innehållet —
+varunamn, uppgifter, middagar — är svenskt oavsett vilket språk appen står på.
+En engelsk skärmbild hade alltså krävt ett engelskt hushåll, inte bara ett
+språkbyte i simulatorn. Vill man ha det är det den vägen som gäller.
 
 ## Innan sidan publiceras
 
