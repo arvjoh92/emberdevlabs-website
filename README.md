@@ -12,7 +12,9 @@ beroenden — ladda upp filerna som de är.
 | `en/index.html` | `/en/` | Startsida på engelska |
 | `en/support.html` | `/en/support.html` | **App Store: Support URL (en)** |
 | `style.css` | — | Delad stilmall, Embers egna färger |
-| `bilder/` | — | Nedskalade skärmbilder (ännu oanvända, se nedan) |
+| `bilder/` | — | Nedskalade skärmbilder; `1-hem.png` sitter i hjältebilden |
+| `CNAME` | — | GitHub Pages läser domänen härifrån — **ta inte bort** |
+| `.nojekyll` | — | Stänger av Jekyll; sajten är ren HTML och ska inte byggas |
 
 Språkväxlaren ligger i topplisten och i sidfoten. Policysidorna ligger kvar på
 ROTEN, inte under `/en/`, eftersom `AppConfig.privacyPolicyURL` och App Store
@@ -81,3 +83,33 @@ Bortvalda, med skäl:
   innehållet måste klistras in i deras redigerare.
 
 **Rör inte MX-posterna.**
+
+### Så publiceras den
+
+Sajten bor i den här mappen, i appens PRIVATA repo, och publiceras därifrån
+till ett eget PUBLIKT repo — Pages på ett privat repo kräver betalplan. En
+andra kopia att hålla i synk vore ett glapp som växer, så ingen sådan finns:
+`git subtree push` skickar mappen som den är.
+
+```
+git remote add webb https://github.com/<användarnamn>/emberdevlabs-website.git
+git subtree push --prefix=website webb main
+```
+
+`CNAME` och `.nojekyll` ligger i mappen just för att de ska följa med pushen.
+Ligger de bara i GitHubs inställningar försvinner domänen nästa gång något
+skriver över grenen.
+
+**Ordningen spelar roll:** lägg in domänen i repots Pages-inställningar FÖRE
+DNS:en ändras — det är GitHubs egen rekommendation, och deras sida visar då de
+poster du ska föra in hos Loopia.
+
+Apex (`@`) ska peka på GitHubs fyra adresser i stället för Loopias
+`194.9.94.85/86`, och `www` blir en CNAME till `<användarnamn>.github.io.`
+GitHub skapar omdirigeringen mellan apex och `www` själv. TXT-posterna (SPF,
+Firebase, Google) och MX står orörda.
+
+GitHub avråder uttryckligen från **wildcard-poster**, och domänen har en `*`
+som pekar på Loopia. Den krockar inte med apex eller `www`, men den låter vem
+som helst peka en subdomän mot sin egen Pages-sajt. Värd att ta bort när inget
+använder den.
